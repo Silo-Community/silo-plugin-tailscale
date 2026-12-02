@@ -95,11 +95,11 @@ def adapt_source(output):
             '\ttsLogf := func(format string, a ...any) {',
         ),
         (
-            '\tif testenv.InTest() {\n'
+            '\tif !buildfeatures.HasLogTail || testenv.InTest() {\n'
             '\t\treturn nil\n'
             '\t}\n'
             '\tcfgPath',
-            '\tif s.NoLocalState || testenv.InTest() {\n'
+            '\tif s.NoLocalState || !buildfeatures.HasLogTail || testenv.InTest() {\n'
             '\t\treturn nil\n'
             '\t}\n'
             '\tcfgPath',
