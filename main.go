@@ -21,7 +21,7 @@ import (
 
 //go:embed manifest.json
 var manifestJSON []byte
-var version = "0.2.0"
+var version string
 
 type plugin struct {
 	runtimedefault.Server

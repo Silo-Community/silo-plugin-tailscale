@@ -2,21 +2,22 @@
 
 [Back to the README](../README.md).
 
-Built against [SDK v0.16.1](https://github.com/Silo-Server/silo-plugin-sdk/releases/tag/v0.16.1)
-and the server's [network-access branch, PR #1096](https://github.com/Silo-Server/silo-server/pull/1096),
-following [issue #1001](https://github.com/Silo-Server/silo-server/issues/1001#issuecomment-5641730352).
-The server PR is still a prerequisite until merged and released.
+The plugin uses the [SDK version in go.mod](../go.mod) and requires a Silo
+server with [network access support](https://github.com/Silo-Server/silo-server/pull/1096).
 
 ## Build and verify
 
-Requires Go 1.27.4 or later, Python 3.9 or later, and Make. CI uses Go 1.27.4
-and Python 3.13. Run from this repository:
+Requires Go 1.27.5 or later, Python 3.9 or later, and Make. CI and releases
+use the latest Go 1.27 patch and Python 3.13. For Go distributions that omit
+`GOROOT/LICENSE`, the bundled license fallback is verified for Go 1.27.5 only.
+
+Run these commands from the repository root.
 
 ```sh
 make check
 make audit
 make build
-make dist VERSION=0.2.0
+make dist
 ```
 
 `plugin` is the local executable. `dist/` contains Linux amd64, Linux arm64,
