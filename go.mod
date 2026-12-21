@@ -8,7 +8,7 @@ require (
 	github.com/hashicorp/go-plugin v1.8.0
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
-	tailscale.com v1.106.6
+	tailscale.com v1.106.7
 )
 
 require (
